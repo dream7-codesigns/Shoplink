@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoplink - Official Store | Premium Clothing</title>
+    <meta name="description" content="Shop the finest premium clothing collections at Shoplink. High-quality suits, lady sets, and modern apparel with fast delivery.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeNav()"></div>
+
+    <!-- Shoplink Header -->
+    <section id="header">
+        <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink"
+                style="height: 45px; padding: 5px;"
+                onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink&font=playfair-display'"></a>
+        <div>
+            <ul id="navbar">
+                <li><a class="active" href="/">Home</a></li>
+                <li><a href="/shop">Shop</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li id="lg-bag"><a href="/cart"><i class="fas fa-shopping-bag"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
+            </ul>
+        </div>
+        <div id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <img src="{{ url_for('static', filename='images/hero_woman.png') }}" class="hero-img" alt="Hero"
+             fetchpriority="high" decoding="async"
+             onerror="this.src='/static/images/hero_woman.png'">
+        <div class="hero-text-overlay">
+            <h4>Trade-in-offer</h4>
+            <h2>Exclusive Collections</h2>
+            <h1>Premium Apparel</h1>
+            <p>Elegance in Every Stitch - Discover the ShopLink experience.</p>
+            <button onclick="window.location.href='/shop'">Shop Now</button>
+        </div>
+    </section>
+
+    <div class="main-wrapper">
+        <!-- Feature Section -->
+        <section id="feature" class="section-p1">
+            <div class="fe-box fade-in-section">
+                <img src="{{ url_for('static', filename='images/features/f1.png') }}" alt="Free Shipping" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/150x150?text=Free+Shipping'">
+                <h6>Free Shipping</h6>
+            </div>
+            <div class="fe-box fade-in-section">
+                <img src="{{ url_for('static', filename='images/features/f2.png') }}" alt="Online Order" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/150x150?text=Online+Order'">
+                <h6>Online Order</h6>
+            </div>
+            <div class="fe-box fade-in-section">
+                <img src="{{ url_for('static', filename='images/features/f3.png') }}" alt="Save Money" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/150x150?text=Save+Money'">
+                <h6>Save Money</h6>
+            </div>
+            <div class="fe-box fade-in-section">
+                <img src="{{ url_for('static', filename='images/features/f4.png') }}" alt="Promotions" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/150x150?text=Promotions'">
+                <h6>Promotions</h6>
+            </div>
+            <div class="fe-box fade-in-section">
+                <img src="{{ url_for('static', filename='images/features/f5.png') }}" alt="Happy Sell" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/150x150?text=Happy+Sell'">
+                <h6>Happy Sell</h6>
+            </div>
+            <div class="fe-box fade-in-section">
+                <img src="{{ url_for('static', filename='images/features/f6.png') }}" alt="24/7 Support" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/150x150?text=24/7+Support'">
+                <h6>F24/7 Support</h6>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section id="product1" class="section-p1 fade-in-section">
+            <h2>Featured Products</h2>
+            <p>Summer Collection New Modern Design</p>
+            <div class="pro-container" id="featuredProducts">
+                {% for p in featured_products %}
+                <div class="pro" onclick="window.location.href='/product/{{ p.id }}'" style="cursor:pointer;">
+                    <div class="pro-media">
+                        <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/ffffff/1a1a1a?text=Product'">
+                    </div>
+                    <div class="des">
+                        <span>{{ p.brand or 'Shoplink' }}</span>
+                        <h5>{{ p.name }}</h5>
+                        <small>{{ p.category or 'Fashion' }}</small>
+                        <div class="star">
+                            {% for _ in range(([p.rating|default(5)|round|int, 5]|min)) %}
+                            <i class="fas fa-star"></i>
+                            {% endfor %}
+                        </div>
+                        <h4>KSh {{ "{:,}".format(p.price|int) }}</h4>
+                    </div>
+                    <a href="javascript:void(0)" onclick="event.stopPropagation(); window.location.href='/product/{{ p.id }}'"><i class="fas fa-shopping-cart cart"></i></a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="fashion-promo" class="section-p1 fade-in-section">
+            <div class="fashion-promo-inner">
+                <p>Repair Services</p>
+                <h2>Up to <span>70% Off</span> - All t-Shirts & Accessories</h2>
+                <button onclick="window.location.href='/shop'">Explore More</button>
+            </div>
+        </section>
+
+        <!-- Small Banners Section -->
+        <section id="sm-banner" class="section-p1">
+            <div class="banner-box fade-in-section" style="background-image: url('/static/images/deal9.jpg');">
+                <div class="banner-content">
+                    <h4>crazy deals</h4>
+                    <h2>buy 1 get 1 free</h2>
+                    <span>The best classic dress is on sale at cara</span>
+                    <button class="white" onclick="window.location.href='/shop'">Learn More</button>
+                </div>
+            </div>
+            <div class="banner-box banner-box2 fade-in-section" style="background-image: url('/static/images/promo8.jpg');">
+                <div class="banner-content">
+                    <h4>spring/summer</h4>
+                    <h2>upcomming season</h2>
+                    <span>The best classic dress is on sale at cara</span>
+                    <button class="white" onclick="window.location.href='/shop'">Collection</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Column Banner Section -->
+        <section id="banner3">
+            <div class="banner-box fade-in-section">
+                <div class="banner-overlay-content">
+                    <h2>SEASONAL SALE</h2>
+                    <h3>Winter Collection -50%</h3>
+                </div>
+            </div>
+            <div class="banner-box banner-box2 fade-in-section">
+                <div class="banner-overlay-content">
+                    <h2>NEW FOOTWEAR COLLECTION</h2>
+                    <h3>Spring / Summer 2024</h3>
+                </div>
+            </div>
+            <div class="banner-box banner-box3 fade-in-section">
+                <div class="banner-overlay-content">
+                    <h2>T-SHIRTS</h2>
+                    <h3>New Trendy Prints</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section id="product1" class="section-p1 fade-in-section">
+            <h2>New Arrivals</h2>
+            <p>Summer Collection New Morden Design</p>
+            <div class="pro-container" id="newArrivalsProducts">
+                {% for p in new_arrival_products %}
+                <div class="pro" onclick="window.location.href='/product/{{ p.id }}'" style="cursor:pointer;">
+                    <div class="pro-media">
+                        <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/ffffff/1a1a1a?text=Product'">
+                    </div>
+                    <div class="des">
+                        <span>{{ p.brand or 'Shoplink' }}</span>
+                        <h5>{{ p.name }}</h5>
+                        <small>{{ p.category or 'Fashion' }}</small>
+                        <div class="star">
+                            {% for _ in range(([p.rating|default(5)|round|int, 5]|min)) %}
+                            <i class="fas fa-star"></i>
+                            {% endfor %}
+                        </div>
+                        <h4>KSh {{ "{:,}".format(p.price|int) }}</h4>
+                    </div>
+                    <a href="javascript:void(0)" onclick="event.stopPropagation(); window.location.href='/product/{{ p.id }}'"><i class="fas fa-shopping-cart cart"></i></a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="section-p1 fade-in-section">
+        <div class="newstext">
+            <h4>Sign Up For Newsletters</h4>
+            <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+        </div>
+        <form class="form" id="newsletterForm">
+            <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+            <button type="submit" class="normal" id="newsletterBtn">Sign Up</button>
+            <div id="newsletterMsg" style="margin-top:10px;width:100%;color:#fff;font-size:14px;"></div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-p1">
+        <div class="col">
+            <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo"
+                    alt="Shoplink"
+                    onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink'"></a>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Westland, Nairobi, Kenya</p>
+            <p><strong>Phone:</strong> 0729089669</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <div class="icon">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <h4>About</h4>
+            <a href="/about">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="/contact">Contact Us</a>
+        </div>
+
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="/cart">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="{{ url_for('static', filename='images/pay/app.svg') }}" alt="App Store">
+                <img src="{{ url_for('static', filename='images/pay/play.svg') }}" alt="Google Play">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <div class="payment-gateways">
+                <img src="{{ url_for('static', filename='images/pay/mpesa.svg') }}" alt="M-Pesa">
+                <img src="{{ url_for('static', filename='images/pay/visa.svg') }}" alt="Visa">
+                <img src="{{ url_for('static', filename='images/pay/mastercard.svg') }}" alt="Mastercard">
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; <span id="footerYear"></span> Shoplink. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initScrollTop();
+            initFadeIn();
+            updateCartBadge();
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+
+        /* ---- Navigation Helpers ---- */
+        function toggleNav() {
+            document.getElementById('navbar').classList.toggle('nav-open');
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileNavOverlay').classList.toggle('active');
+        }
+        function closeNav() {
+            document.getElementById('navbar').classList.remove('nav-open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileNavOverlay').classList.remove('active');
+        }
+
+        /* ---- Scroll to Top ---- */
+        function initScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300));
+        }
+
+        /* ---- Fade In Animation ---- */
+        function initFadeIn() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+        }
+
+        /* ---- Cart Badge Logic ---- */
+        function updateCartBadge() {
+            const cartItems = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            const total = cartItems.reduce((s, i) => s + i.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.textContent = total;
+        }
+
+    </script>
+</body>
+
+</html>

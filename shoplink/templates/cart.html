@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoplink - Cart</title>
+    <meta name="description" content="View your Shoplink shopping cart, apply coupons, and proceed to checkout.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeNav()"></div>
+
+    <section id="header">
+        <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink"
+                style="height: 45px; padding: 5px;"
+                onerror="this.src='https://images.unsplash.com/photo-1558171813-4c088753af8f?w=150&h=50&fit=crop'"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="/">Home</a></li>
+                <li><a href="/shop">Shop</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li id="lg-bag"><a class="active" href="/cart"><i class="fas fa-shopping-bag"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
+            </ul>
+        </div>
+        <div id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </section>
+
+    <section id="page-header" class="cart-header">
+        <h2>#cart</h2>
+        <p>Add your coupon code &amp; SAVE up to 70%!</p>
+    </section>
+
+    <section id="cart" class="section-p1">
+        <table width="100%">
+            <thead>
+                <tr>
+                    <td>Remove</td>
+                    <td>Image</td>
+                    <td>Product</td>
+                    <td>Color</td>
+                    <td>Size</td>
+                    <td>Price</td>
+                    <td>Quantity</td>
+                    <td>Subtotal</td>
+                </tr>
+            </thead>
+            <tbody id="cartTableBody">
+                <tr><td colspan="8" style="text-align:center;padding:20px;">Loading your cart...</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div style="padding: 0 80px 10px;">
+        <a href="/shop" class="btn-continue-shopping"><i class="fas fa-arrow-left" style="margin-right:8px;"></i>Continue Shopping</a>
+    </div>
+
+    <section id="cart-add">
+        <div id="coupon">
+            <h3>Apply Coupon</h3>
+            <div>
+                <input type="text" placeholder="Enter Your Coupon (try SAVE10)" id="couponCode">
+                <button class="normal" onclick="applyCoupon()">Apply</button>
+            </div>
+            <p id="couponMsg" style="margin-top:10px;font-size:13px;"></p>
+        </div>
+
+        <div id="subtotal">
+            <h3>Cart Totals</h3>
+            <table>
+                <tr><td>Cart Subtotal</td><td id="cartSubtotal">KSh 0</td></tr>
+                <tr><td>Shipping</td><td style="color:#088178;">Free</td></tr>
+                <tr><td><strong>Total</strong></td><td><strong id="cartTotal">KSh 0</strong></td></tr>
+            </table>
+
+            <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef;">
+                <h4 style="margin-bottom: 10px; color: #088178;">M-Pesa Payment</h4>
+                <div style="margin-bottom: 10px;">
+                    <label for="phoneNumber" style="display: block; margin-bottom: 5px; font-weight: 600; color: #555;">Phone Number:</label>
+                    <input type="tel" id="phoneNumber" placeholder="07XXXXXXXXX or 254XXXXXXXXX"
+                           style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;"
+                           pattern="[0-9]{10,12}" maxlength="12">
+                    <small style="color: #666; font-size: 12px;">Enter your M-Pesa number for payment</small>
+                </div>
+            </div>
+
+            <button class="normal" onclick="checkout()" style="width:100%;padding:14px;">Proceed to Checkout</button>
+            <p id="checkoutMsg" style="color:green;margin-top:10px;font-weight:bold;font-size:13px;"></p>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink" style="height:40px;"></a>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Westland, Nairobi, Kenya</p>
+            <p><strong>Phone:</strong> 0729089669</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow"><h4>Follow Us</h4><div class="icon">
+                <i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-pinterest-p"></i><i class="fab fa-youtube"></i>
+            </div></div>
+        </div>
+        <div class="col"><h4>About</h4><a href="/about">About Us</a><a href="#">Delivery Information</a><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="/contact">Contact Us</a></div>
+        <div class="col"><h4>My Account</h4><a href="#">Sign In</a><a href="/cart">View Cart</a><a href="#">My Wishlist</a><a href="#">Track My Order</a><a href="#">Help</a></div>
+        <div class="col install">
+            <h4>Install App</h4><p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="{{ url_for('static', filename='images/pay/app.svg') }}" alt="App Store" style="height:40px;margin-right:10px;">
+                <img src="{{ url_for('static', filename='images/pay/play.svg') }}" alt="Google Play" style="height:40px;">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <div class="payment-gateways">
+                <img src="{{ url_for('static', filename='images/pay/mpesa.svg') }}" alt="M-Pesa">
+                <img src="{{ url_for('static', filename='images/pay/visa.svg') }}" alt="Visa">
+                <img src="{{ url_for('static', filename='images/pay/mastercard.svg') }}" alt="Mastercard">
+            </div>
+        </div>
+        <div style="width:100%;text-align:center;padding-top:20px;border-top:1px solid #e1e2e9;margin-top:10px;font-size:13px;color:#888;">
+            &copy; <span id="footerYear"></span> Shoplink. All rights reserved.
+        </div>
+    </footer>
+
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        const PAYMENT_API_BASE = '/api/payment';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartItems();
+            initScrollTop();
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+
+        function toggleNav() {
+            document.getElementById('navbar').classList.toggle('nav-open');
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileNavOverlay').classList.toggle('active');
+        }
+
+        function closeNav() {
+            document.getElementById('navbar').classList.remove('nav-open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileNavOverlay').classList.remove('active');
+        }
+
+        function initScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300));
+        }
+
+        function loadCartItems() {
+            const tbody = document.getElementById('cartTableBody');
+            const cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+
+            if (cart.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8">
+                    <div class="cart-empty-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added anything yet.</p>
+                        <a href="/shop">Start Shopping</a>
+                    </div>
+                </td></tr>`;
+                document.getElementById('cartBadge').textContent = '0';
+                updateTotals(0);
+                return;
+            }
+
+            let subtotal = 0;
+            let html = '';
+            cart.forEach((item, index) => {
+                const total = item.price * item.quantity;
+                subtotal += total;
+                const image = item.image || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=150&h=150&fit=crop';
+
+                html += `<tr>
+                    <td><a href="javascript:void(0)" onclick="removeItem(${index})" style="color:#e02b27;font-size:18px;"><i class="far fa-times-circle"></i></a></td>
+                    <td><img src="${image}" alt="${item.name}" style="width:70px;height:90px;object-fit:cover;border-radius:4px;"></td>
+                    <td style="font-weight:600;color:#222;">${item.name}</td>
+                    <td><span style="display:inline-flex;align-items:center;gap:8px;">
+                        <span style="width:18px;height:18px;border-radius:50%;background:${getColorHex(item.color)};border:1px solid #ddd;display:inline-block;"></span>
+                        ${item.color}</span></td>
+                    <td><strong>${item.size}</strong></td>
+                    <td>KSh ${Math.round(item.price).toLocaleString()}</td>
+                    <td><div style="display:flex;align-items:center;gap:6px;">
+                        <button onclick="updateQty(${index},-1)" style="padding:4px 10px;cursor:pointer;border:1px solid #ddd;border-radius:3px;background:#f9f9f9;">-</button>
+                        <span style="min-width:24px;text-align:center;font-weight:600;">${item.quantity}</span>
+                        <button onclick="updateQty(${index},1)" style="padding:4px 10px;cursor:pointer;border:1px solid #ddd;border-radius:3px;background:#f9f9f9;">+</button>
+                    </div></td>
+                    <td style="color:#088178;font-weight:700;">KSh ${Math.round(total).toLocaleString()}</td>
+                </tr>`;
+            });
+
+            tbody.innerHTML = html;
+            document.getElementById('cartBadge').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            updateTotals(subtotal);
+        }
+
+        function getColorHex(color) {
+            return {
+                Black: '#000',
+                White: '#ffffff',
+                Navy: '#1a1a4e',
+                Grey: '#808080',
+                Brown: '#8B4513',
+                Red: '#ff0000',
+                Blue: '#0000ff',
+                Green: '#008000',
+                Pink: '#ffc0cb',
+                Beige: '#f5f5dc'
+            }[color] || '#ccc';
+        }
+
+        function updateTotals(subtotal) {
+            const amount = `KSh ${Math.round(subtotal).toLocaleString()}`;
+            document.getElementById('cartSubtotal').innerText = amount;
+            document.getElementById('cartTotal').innerText = amount;
+        }
+
+        function removeItem(index) {
+            const cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('shoplink_cart', JSON.stringify(cart));
+            loadCartItems();
+        }
+
+        function updateQty(index, delta) {
+            const cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            cart[index].quantity = Math.max(1, Math.min(10, cart[index].quantity + delta));
+            localStorage.setItem('shoplink_cart', JSON.stringify(cart));
+            loadCartItems();
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('couponCode').value.trim().toUpperCase();
+            const msgEl = document.getElementById('couponMsg');
+            const validCoupons = { SAVE10: 0.10, SAVE20: 0.20, WELCOME: 0.15, FLASH50: 0.50 };
+
+            if (validCoupons[code]) {
+                const discount = validCoupons[code];
+                const totalEl = document.getElementById('cartTotal');
+                const current = parseInt(totalEl.innerText.replace('KSh ', '').replace(/,/g, ''), 10);
+                const discountedTotal = current * (1 - discount);
+                msgEl.style.color = '#088178';
+                msgEl.innerText = `Coupon applied. ${Math.round(discount * 100)}% discount added.`;
+                totalEl.innerText = `KSh ${Math.round(discountedTotal).toLocaleString()}`;
+            } else {
+                msgEl.style.color = '#e02b27';
+                msgEl.innerText = code ? 'Invalid coupon code.' : 'Please enter a coupon code.';
+            }
+        }
+
+        async function checkout() {
+            const cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            const msgEl = document.getElementById('checkoutMsg');
+            const phoneEl = document.getElementById('phoneNumber');
+            const checkoutButton = document.querySelector('#subtotal .normal');
+
+            if (cart.length === 0) {
+                msgEl.style.color = '#e02b27';
+                msgEl.innerText = 'Your cart is empty!';
+                return;
+            }
+
+            const phoneNumber = phoneEl.value.trim();
+            if (!phoneNumber) {
+                msgEl.style.color = '#e02b27';
+                msgEl.innerText = 'Please enter your M-Pesa phone number!';
+                phoneEl.focus();
+                return;
+            }
+
+            const phoneRegex = /^(07[0-9]{8}|254[0-9]{9})$/;
+            if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                msgEl.style.color = '#e02b27';
+                msgEl.innerText = 'Please enter a valid phone number (07XXXXXXXXX or 254XXXXXXXXX)';
+                phoneEl.focus();
+                return;
+            }
+
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const finalAmount = Math.max(1, Math.round(totalAmount));
+            const itemSummary = cart.map(item => item.name).slice(0, 2).join(', ') || 'Shoplink Order';
+
+            msgEl.style.color = '#888';
+            msgEl.innerHTML = `Initiating M-Pesa payment for KSh ${finalAmount.toLocaleString()}...`;
+            checkoutButton.disabled = true;
+            checkoutButton.innerText = 'Sending STK Push...';
+
+            try {
+                const response = await fetch(`${PAYMENT_API_BASE}/stkpush`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        phoneNumber,
+                        amount: finalAmount,
+                        cartItems: cart,
+                        accountReference: `Shoplink-${Date.now()}`,
+                        transactionDesc: itemSummary
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success && data.data?.CheckoutRequestID) {
+                    msgEl.style.color = '#088178';
+                    msgEl.innerHTML = `
+                        STK push sent successfully.<br>
+                        Checkout Request ID: ${data.data.CheckoutRequestID}<br>
+                        ${data.data.CustomerMessage || 'Check your phone and enter your M-Pesa PIN.'}<br>
+                        <small>Waiting for Safaricom payment confirmation...</small>
+                    `;
+
+                    checkPaymentStatus(data.data.CheckoutRequestID, finalAmount);
+                } else {
+                    msgEl.style.color = '#e02b27';
+                    msgEl.innerText = data.error || data.details?.errorMessage || 'Payment initiation failed. Please try again.';
+                }
+            } catch (error) {
+                msgEl.style.color = '#e02b27';
+                msgEl.innerText = 'Network error reaching the payment service. Make sure the Flask app is running and your Daraja credentials are configured.';
+                console.error('Checkout error:', error);
+            } finally {
+                checkoutButton.disabled = false;
+                checkoutButton.innerText = 'Proceed to Checkout';
+            }
+        }
+
+        async function checkPaymentStatus(checkoutRequestID, amount) {
+            const msgEl = document.getElementById('checkoutMsg');
+            let attempts = 0;
+            const maxAttempts = 20;
+
+            const checkStatus = async () => {
+                if (attempts >= maxAttempts) {
+                    msgEl.innerHTML += '<br><small style="color: #666;">Payment verification timed out. You can confirm later from the transactions log.</small>';
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${PAYMENT_API_BASE}/status`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            checkoutRequestID
+                        })
+                    });
+
+                    const data = await response.json();
+                    const transaction = data.transaction || {};
+
+                    if (response.ok && transaction.status === 'success') {
+                        msgEl.style.color = '#088178';
+                        msgEl.innerHTML = `
+                            Payment completed successfully.<br>
+                            M-Pesa Receipt: ${transaction.mpesaReceiptNumber || 'N/A'}<br>
+                            Amount: KSh ${Math.round(amount).toLocaleString()}<br>
+                            Thank you for shopping with Shoplink.<br>
+                            <small>Your order is now being processed...</small>
+                        `;
+                        localStorage.removeItem('shoplink_cart');
+                        loadCartItems();
+                        return;
+                    }
+
+                    if (response.ok && transaction.status === 'failed') {
+                        msgEl.style.color = '#e02b27';
+                        msgEl.innerHTML = `
+                            Payment failed.<br>
+                            ${transaction.resultDesc || 'Please try again or contact support.'}<br>
+                            <small>You can retry the payment from this cart page.</small>
+                        `;
+                        return;
+                    }
+
+                    attempts++;
+                    if (attempts % 2 === 0) {
+                        msgEl.innerHTML = `
+                            STK push sent.<br>
+                            Checkout Request ID: ${checkoutRequestID}<br>
+                            Awaiting M-Pesa confirmation...<br>
+                            <small>Checking payment status... (${Math.floor(attempts / 2)} min elapsed)</small>
+                        `;
+                    }
+                    setTimeout(checkStatus, 30000);
+                } catch (error) {
+                    console.error('Payment status check error:', error);
+                    attempts++;
+                    setTimeout(checkStatus, 30000);
+                }
+            };
+
+            setTimeout(checkStatus, 30000);
+        }
+    </script>
+</body>
+</html>

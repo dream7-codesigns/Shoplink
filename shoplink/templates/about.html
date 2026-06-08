@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoplink - About | Know Us</title>
+    <meta name="description" content="Discover our story, our mission, and our passion for fashion. Shoplink is your premier destination for luxury fashion.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeNav()"></div>
+
+    <!-- Shoplink Header -->
+    <section id="header">
+        <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink"
+                style="height: 45px; padding: 5px;"
+                onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink&font=playfair-display'"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="/">Home</a></li>
+                <li><a href="/shop">Shop</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a class="active" href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li id="lg-bag"><a href="/cart"><i class="fas fa-shopping-bag"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
+            </ul>
+        </div>
+        <div id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- About Hero Section -->
+    <section id="page-header" class="about-header" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=400&fit=crop');">
+        <h2>#knowus</h2>
+        <p>Discover our story, our mission, and our passion for quality</p>
+    </section>
+
+    <section id="about-head" class="section-p1 fade-in-section">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop" alt="Luxury Store" style="border-radius: 10px;">
+        <div>
+            <h2>Who Are We?</h2>
+            <p>Shoplink is your premier destination for luxury fashion and high-end goods. Based in Meru, Kenya, we've grown from a local boutique to an enterprise-scale e-commerce platform powered by advanced Data Structures and Algorithms. Our mission is to combine cutting-edge technology with premium retail service.</p>
+
+            <abbr title="">"Quality is not an act, it is a habit." — Aristotle</abbr>
+
+            <br><br>
+
+            <marquee bgcolor="#ccc" loop="-1" scrollamount="5" width="100%" style="padding: 5px; border-radius: 4px;">Shoplink — Premium Quality Delivered to Your Doorstep — High Performance Shopping Experience</marquee>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="section-p1 fade-in-section">
+        <h2 style="text-align: center; margin-bottom: 40px; font-size: 32px;">Our Core Values</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+            <div style="flex: 1; min-width: 280px; text-align: center; padding: 25px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <i class="fas fa-gem" style="font-size: 40px; color: #088178; margin-bottom: 20px;"></i>
+                <h3>Authenticity</h3>
+                <p>Every item on Shoplink is guaranteed 100% authentic. We source directly from verified partners.</p>
+            </div>
+            <div style="flex: 1; min-width: 280px; text-align: center; padding: 25px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <i class="fas fa-shipping-fast" style="font-size: 40px; color: #088178; margin-bottom: 20px;"></i>
+                <h3>Efficiency</h3>
+                <p>Powered by priority-driven algorithms, we ensure your orders are processed and shipped with maximum speed.</p>
+            </div>
+            <div style="flex: 1; min-width: 280px; text-align: center; padding: 25px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <i class="fas fa-headset" style="font-size: 40px; color: #088178; margin-bottom: 20px;"></i>
+                <h3>Customer First</h3>
+                <p>Our support team and stylists are available around the clock to ensure your shopping experience is flawless.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app-download" class="section-p1 fade-in-section">
+        <h2>Download Our <a href="/shop">App</a></h2>
+        <div class="app-download-stage">
+            <div class="app-download-copy">
+                <span class="app-kicker">Mobile Boutique</span>
+                <h3>Your favorite looks, right in your hand.</h3>
+                <p>Browse dresses, sets, footwear, and curated essentials in a premium mobile shopping experience built for quick discovery.</p>
+            </div>
+            <div class="app-device-frame">
+                <div class="device-notch"></div>
+                <div class="device-screen">
+                    <div class="device-statusbar">
+                        <span>9:41</span>
+                        <span>Shoplink</span>
+                    </div>
+                    <div class="device-hero-card">
+                        <div class="device-hero-copy">
+                            <span>New Drop</span>
+                            <h4>Style Picks</h4>
+                            <p>Shop our best-selling fashion collections.</p>
+                        </div>
+                        <img src="{{ url_for('static', filename='images/lady_set_sage.jpg') }}" alt="Featured fashion collection">
+                    </div>
+                    <div class="device-products">
+                        <div class="device-product-card">
+                            <img src="{{ url_for('static', filename='images/men_set_olive.jpg') }}" alt="Men's set">
+                            <p>Modern Sets</p>
+                        </div>
+                        <div class="device-product-card">
+                            <img src="{{ url_for('static', filename='images/wear_3.jpg') }}" alt="Women's wear">
+                            <p>Women's Wear</p>
+                        </div>
+                        <div class="device-product-card">
+                            <img src="{{ url_for('static', filename='images/suit_burgundy.jpg') }}" alt="Suit collection">
+                            <p>Luxury Suits</p>
+                        </div>
+                        <div class="device-product-card">
+                            <img src="{{ url_for('static', filename='images/t3.jpg') }}" alt="Footwear">
+                            <p>Footwear</p>
+                        </div>
+                    </div>
+                    <div class="device-bottom-bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-p1">
+        <div class="col">
+            <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo"
+                    alt="Shoplink" style="height: 40px;"
+                    onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink'"></a>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Westland, Nairobi, Kenya</p>
+            <p><strong>Phone:</strong> 0729089669</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <h4>About</h4>
+            <a href="/about">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="/contact">Contact Us</a>
+        </div>
+
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="/cart">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="{{ url_for('static', filename='images/pay/app.svg') }}" alt="App Store"
+                    style="height: 40px; margin-right: 10px;">
+                <img src="{{ url_for('static', filename='images/pay/play.svg') }}" alt="Google Play"
+                    style="height: 40px;">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <div class="payment-gateways">
+                <img src="{{ url_for('static', filename='images/pay/mpesa.svg') }}" alt="M-Pesa">
+                <img src="{{ url_for('static', filename='images/pay/visa.svg') }}" alt="Visa">
+                <img src="{{ url_for('static', filename='images/pay/mastercard.svg') }}" alt="Mastercard">
+            </div>
+        </div>
+        
+        <div class="copyright" style="width:100%; text-align:center; padding-top:20px; border-top:1px solid #e1e2e9; margin-top:20px; font-size:13px; color:#888;">
+            <p>&copy; <span id="footerYear"></span> Shoplink. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartBadge();
+            initScrollTop();
+            initFadeIn();
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+
+        function updateCartBadge() {
+            const cartItems = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            const total = cartItems.reduce((s, i) => s + i.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.textContent = total;
+        }
+
+        function toggleNav() {
+            document.getElementById('navbar').classList.toggle('nav-open');
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileNavOverlay').classList.toggle('active');
+        }
+        function closeNav() {
+            document.getElementById('navbar').classList.remove('nav-open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileNavOverlay').classList.remove('active');
+        }
+
+        function initScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300));
+        }
+
+        function initFadeIn() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+
+</html>

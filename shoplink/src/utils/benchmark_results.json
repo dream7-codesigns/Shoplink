@@ -1,0 +1,404 @@
+[
+  {
+    "operation": "hashtable_insert",
+    "time_ms": 0.2552,
+    "time_per_op_ns": 2552.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant",
+    "size": 100,
+    "memory_estimate_mb": 0.1
+  },
+  {
+    "operation": "hashtable_lookup",
+    "time_ms": 0.1909,
+    "time_per_op_ns": 1909.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant",
+    "size": 100
+  },
+  {
+    "operation": "hashtable_insert",
+    "time_ms": 4.7926,
+    "time_per_op_ns": 4792.6,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant",
+    "size": 1000,
+    "memory_estimate_mb": 1.0
+  },
+  {
+    "operation": "hashtable_lookup",
+    "time_ms": 3.7987,
+    "time_per_op_ns": 3798.7,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant",
+    "size": 1000
+  },
+  {
+    "operation": "hashtable_insert",
+    "time_ms": 36.3379,
+    "time_per_op_ns": 3633.79,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant",
+    "size": 10000,
+    "memory_estimate_mb": 10.0
+  },
+  {
+    "operation": "hashtable_lookup",
+    "time_ms": 25.5376,
+    "time_per_op_ns": 2553.76,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant",
+    "size": 10000
+  },
+  {
+    "operation": "stack_operations",
+    "size": 100,
+    "push_time_ms": 0.039,
+    "pop_time_ms": 0.0378,
+    "time_ms": 0.07680000000000001,
+    "time_per_op_ns": 384.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "stack_operations",
+    "size": 1000,
+    "push_time_ms": 0.1492,
+    "pop_time_ms": 0.2929,
+    "time_ms": 0.4421,
+    "time_per_op_ns": 221.05,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "stack_operations",
+    "size": 10000,
+    "push_time_ms": 1.579,
+    "pop_time_ms": 5.6005,
+    "time_ms": 7.1795,
+    "time_per_op_ns": 358.975,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "cart_undo",
+    "size": 100,
+    "time_ms": 0.873,
+    "time_per_op_ns": 8730.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "cart_undo",
+    "size": 1000,
+    "time_ms": 7.4144,
+    "time_per_op_ns": 74144.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "cart_undo",
+    "size": 10000,
+    "time_ms": 100.2253,
+    "time_per_op_ns": 1002253.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "queue_operations",
+    "size": 100,
+    "enqueue_time_ms": 0.1038,
+    "dequeue_time_ms": 0.047,
+    "time_ms": 0.1508,
+    "time_per_op_ns": 754.0,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "queue_operations",
+    "size": 1000,
+    "enqueue_time_ms": 1.2422,
+    "dequeue_time_ms": 0.4894,
+    "time_ms": 1.7316,
+    "time_per_op_ns": 865.8,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "queue_operations",
+    "size": 10000,
+    "enqueue_time_ms": 12.8102,
+    "dequeue_time_ms": 6.1642,
+    "time_ms": 18.9744,
+    "time_per_op_ns": 948.72,
+    "theoretical_complexity": "O(1)",
+    "expected_curve": "constant"
+  },
+  {
+    "operation": "priority_queue",
+    "size": 100,
+    "time_ms": 1.3221,
+    "time_per_op_ns": 6610.5,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "priority_queue",
+    "size": 1000,
+    "time_ms": 11.3583,
+    "time_per_op_ns": 5679.15,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "priority_queue",
+    "size": 10000,
+    "time_ms": 10.2149,
+    "time_per_op_ns": 5107.45,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "heap_operations",
+    "size": 100,
+    "time_ms": 0.6165,
+    "time_per_op_ns": 3082.5,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "heap_operations",
+    "size": 1000,
+    "time_ms": 10.3067,
+    "time_per_op_ns": 6871.133333333333,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "heap_operations",
+    "size": 10000,
+    "time_ms": 21.4767,
+    "time_per_op_ns": 3904.8545454545456,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "trending_products",
+    "size": 100,
+    "record_time_ms": 0.5129,
+    "topk_time_ms": 0.0889,
+    "time_ms": 0.6018,
+    "theoretical_complexity": "O(n log k)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "trending_products",
+    "size": 1000,
+    "record_time_ms": 39.0792,
+    "topk_time_ms": 1.0006,
+    "time_ms": 40.0798,
+    "theoretical_complexity": "O(n log k)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "trending_products",
+    "size": 10000,
+    "record_time_ms": 431.7729,
+    "topk_time_ms": 0.9094,
+    "time_ms": 432.6823,
+    "theoretical_complexity": "O(n log k)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "avl_tree_operations",
+    "size": 100,
+    "insert_time_ms": 0.7659,
+    "range_query_time_ms": 3.2086,
+    "time_ms": 3.9745,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "avl_tree_operations",
+    "size": 1000,
+    "insert_time_ms": 12.9927,
+    "range_query_time_ms": 31.8635,
+    "time_ms": 44.8562,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "avl_tree_operations",
+    "size": 10000,
+    "insert_time_ms": 186.0794,
+    "range_query_time_ms": 413.8381,
+    "time_ms": 599.9175,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "graph_bfs",
+    "size": 100,
+    "vertices": 100,
+    "edges": 1000,
+    "time_ms": 5.0627,
+    "theoretical_complexity": "O(V + E)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "graph_bfs",
+    "size": 1000,
+    "vertices": 1000,
+    "edges": 10000,
+    "time_ms": 0.2399,
+    "theoretical_complexity": "O(V + E)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "graph_bfs",
+    "size": 10000,
+    "vertices": 1000,
+    "edges": 10000,
+    "time_ms": 0.1489,
+    "theoretical_complexity": "O(V + E)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "recommendations",
+    "size": 100,
+    "products": 100,
+    "time_ms": 0.4885,
+    "theoretical_complexity": "O(V + E)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "recommendations",
+    "size": 1000,
+    "products": 500,
+    "time_ms": 1.4159,
+    "theoretical_complexity": "O(V + E)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "recommendations",
+    "size": 10000,
+    "products": 500,
+    "time_ms": 0.5144,
+    "theoretical_complexity": "O(V + E)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "trie_autocomplete",
+    "size": 100,
+    "time_ms": 1.9027,
+    "theoretical_complexity": "O(m)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "trie_autocomplete",
+    "size": 1000,
+    "time_ms": 3.0372,
+    "theoretical_complexity": "O(m)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "trie_autocomplete",
+    "size": 10000,
+    "time_ms": 4.6429,
+    "theoretical_complexity": "O(m)",
+    "expected_curve": "linear"
+  },
+  {
+    "operation": "merge_sort",
+    "size": 100,
+    "time_ms": 0.5317,
+    "time_per_op_ns": 5317.0,
+    "theoretical_complexity": "O(n log n)",
+    "expected_curve": "n_log_n"
+  },
+  {
+    "operation": "merge_sort",
+    "size": 1000,
+    "time_ms": 4.7921,
+    "time_per_op_ns": 4792.1,
+    "theoretical_complexity": "O(n log n)",
+    "expected_curve": "n_log_n"
+  },
+  {
+    "operation": "merge_sort",
+    "size": 10000,
+    "time_ms": 71.3166,
+    "time_per_op_ns": 7131.66,
+    "theoretical_complexity": "O(n log n)",
+    "expected_curve": "n_log_n"
+  },
+  {
+    "operation": "quick_sort",
+    "size": 100,
+    "time_ms": 0.1693,
+    "time_per_op_ns": 1693.0,
+    "theoretical_complexity": "O(n log n)",
+    "expected_curve": "n_log_n"
+  },
+  {
+    "operation": "quick_sort",
+    "size": 1000,
+    "time_ms": 24.785,
+    "time_per_op_ns": 24785.0,
+    "theoretical_complexity": "O(n log n)",
+    "expected_curve": "n_log_n"
+  },
+  {
+    "operation": "quick_sort",
+    "size": 10000,
+    "time_ms": 66.7063,
+    "time_per_op_ns": 6670.63,
+    "theoretical_complexity": "O(n log n)",
+    "expected_curve": "n_log_n"
+  },
+  {
+    "operation": "binary_search",
+    "size": 100,
+    "time_ms": 2.7566,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "binary_search",
+    "size": 1000,
+    "time_ms": 21.3118,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "binary_search",
+    "size": 10000,
+    "time_ms": 423.834,
+    "theoretical_complexity": "O(log n)",
+    "expected_curve": "logarithmic"
+  },
+  {
+    "operation": "fuzzy_search",
+    "size": 100,
+    "queries": 5,
+    "time_ms": 44.2442,
+    "theoretical_complexity": "O(m*n)",
+    "expected_curve": "quadratic"
+  },
+  {
+    "operation": "fuzzy_search",
+    "size": 1000,
+    "queries": 5,
+    "time_ms": 471.9605,
+    "theoretical_complexity": "O(m*n)",
+    "expected_curve": "quadratic"
+  },
+  {
+    "operation": "fuzzy_search",
+    "size": 10000,
+    "queries": 5,
+    "time_ms": 5199.3353,
+    "theoretical_complexity": "O(m*n)",
+    "expected_curve": "quadratic"
+  }
+]

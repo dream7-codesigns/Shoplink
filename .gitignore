@@ -1,0 +1,17 @@
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+env/
+node_modules/
+dist/
+build/
+.DS_Store
+Thumbs.db
+nul
+shoplink/.env
+shoplink/node_modules/
+shoplink/__pycache__/
+shoplink/data/payments.json

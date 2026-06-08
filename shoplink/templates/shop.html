@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoplink - Shop | All Products</title>
+    <meta name="description" content="Browse all Shoplink products. Filter by category, price, and more.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeNav()"></div>
+
+    <!-- Header -->
+    <section id="header">
+        <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink"
+                style="height: 45px; padding: 5px;"
+                onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink&font=playfair-display'"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="/">Home</a></li>
+                <li><a class="active" href="/shop">Shop</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li id="lg-bag"><a href="/cart"><i class="fas fa-shopping-bag"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
+            </ul>
+        </div>
+        <div id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Shop Hero -->
+    <section id="page-header" class="shop-hero">
+        <h2>#stayhome</h2>
+        <p>Save more with coupons &amp; up to 70% off!</p>
+        <div class="search-container" style="margin-top: 20px;">
+            <input type="text" id="searchInput" placeholder="Search products..." style="padding: 10px; width: 60%; border-radius: 5px 0 0 5px; border: none; outline:none;">
+            <button class="normal" onclick="doSearch()" style="border-radius: 0 5px 5px 0; padding: 10px 20px;">Search</button>
+        </div>
+    </section>
+
+    <!-- Shop Layout: Sidebar + Products -->
+    <div class="shop-layout">
+        <!-- Sidebar Filters -->
+        <aside class="shop-sidebar">
+            <div class="filter-group">
+                <h4>Category</h4>
+                <label><input type="checkbox" class="cat-filter" value="Shirts"> Shirts</label>
+                <label><input type="checkbox" class="cat-filter" value="Suits"> Suits</label>
+                <label><input type="checkbox" class="cat-filter" value="Lady Sets"> Lady Sets</label>
+                <label><input type="checkbox" class="cat-filter" value="Men Sets"> Men Sets</label>
+                <label><input type="checkbox" class="cat-filter" value="Fashion"> Fashion</label>
+                <label><input type="checkbox" class="cat-filter" value="Kids"> Kids</label>
+                <label><input type="checkbox" class="cat-filter" value="Maternity"> Maternity</label>
+            </div>
+            <div class="filter-group">
+                <h4>Max Price</h4>
+                <input type="range" class="price-slider" id="priceSlider" min="50" max="20000" value="20000" oninput="onPriceChange(this.value)">
+                <p class="price-range-display">Up to <span id="priceDisplay">KSh 20,000</span></p>
+            </div>
+            <button class="btn-clear-search" onclick="clearFilters()" style="width:100%;">Reset Filters</button>
+        </aside>
+
+        <!-- Main Product Area -->
+        <div class="shop-main">
+            <div class="shop-toolbar">
+                <p class="shop-count" id="shopCount"><strong>0</strong> products</p>
+                <select class="sort-select" id="sortSelect" onchange="applySort()">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+            <div class="pro-container" id="shopProducts" style="background:transparent; padding:0;">
+                <!-- Products injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="section-p1">
+        <div class="newstext">
+            <h4>Sign Up For Newsletters</h4>
+            <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+        </div>
+        <form class="form" id="newsletterForm">
+            <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+            <button type="submit" class="normal" id="newsletterBtn">Sign Up</button>
+            <div id="newsletterMsg" style="margin-top:10px;width:100%;color:#fff;font-size:14px;"></div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-p1">
+        <div class="col">
+            <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink" style="height: 45px; padding: 5px;" onerror="this.src='https://images.unsplash.com/photo-1558171813-4c088753af8f?w=150&h=50&fit=crop'"></a>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Westland, Nairobi, Kenya</p>
+            <p><strong>Phone:</strong> 0729089669</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow"><h4>Follow Us</h4><div class="icon">
+                <i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-pinterest-p"></i><i class="fab fa-youtube"></i>
+            </div></div>
+        </div>
+        <div class="col"><h4>About</h4><a href="/about">About Us</a><a href="#">Delivery Information</a><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="/contact">Contact Us</a></div>
+        <div class="col"><h4>My Account</h4><a href="#">Sign In</a><a href="/cart">View Cart</a><a href="#">My Wishlist</a><a href="#">Track My Order</a><a href="#">Help</a></div>
+        <div class="col install">
+            <h4>Install App</h4><p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="{{ url_for('static', filename='images/pay/app.svg') }}" alt="App Store" style="height: 40px; margin-right: 10px;">
+                <img src="{{ url_for('static', filename='images/pay/play.svg') }}" alt="Google Play" style="height: 40px;">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <div class="payment-gateways">
+                <img src="{{ url_for('static', filename='images/pay/mpesa.svg') }}" alt="M-Pesa">
+                <img src="{{ url_for('static', filename='images/pay/visa.svg') }}" alt="Visa">
+                <img src="{{ url_for('static', filename='images/pay/mastercard.svg') }}" alt="Mastercard">
+            </div>
+        </div>
+        <div style="width:100%;text-align:center;padding-top:20px;border-top:1px solid #e1e2e9;margin-top:10px;font-size:13px;color:#888;">
+            &copy; <span id="footerYear"></span> Shoplink. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        let allProducts = [];
+        let maxPrice = 20000;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            wireNewsletter();
+            initScrollTop();
+            updateCartBadge();
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+            document.getElementById('searchInput').addEventListener('keyup', (e) => { if (e.key === 'Enter') doSearch(); });
+        });
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.textContent = total;
+        }
+
+        function toggleNav() {
+            document.getElementById('navbar').classList.toggle('nav-open');
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileNavOverlay').classList.toggle('active');
+        }
+        function closeNav() {
+            document.getElementById('navbar').classList.remove('nav-open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileNavOverlay').classList.remove('active');
+        }
+
+        function initScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300));
+        }
+
+        async function loadProducts() {
+            showSkeletons();
+            try {
+                const res = await fetch('/api/products');
+                allProducts = await res.json();
+                renderFiltered();
+            } catch (e) { console.error(e); }
+        }
+
+        function showSkeletons() {
+            const c = document.getElementById('shopProducts');
+            let html = '';
+            for (let i = 0; i < 8; i++) {
+                html += `<div class="pro-skeleton"><div class="skeleton sk-img"></div>
+                    <div class="skeleton sk-line" style="width:40%;margin-top:14px;"></div>
+                    <div class="skeleton sk-line" style="margin-top:8px;"></div>
+                    <div class="skeleton sk-line short" style="margin-top:8px;"></div></div>`;
+            }
+            c.innerHTML = html;
+        }
+
+        async function doSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) { renderFiltered(); return; }
+            showSkeletons();
+            try {
+                const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const data = await res.json();
+                // Handle both flat array and {results:[]} shapes
+                const results = Array.isArray(data) ? data : (data.results || []);
+                renderProducts(results, query);
+            } catch (e) { console.error(e); }
+        }
+
+        function onPriceChange(val) {
+            maxPrice = parseInt(val);
+            document.getElementById('priceDisplay').textContent = `KSh ${parseInt(val).toLocaleString()}`;
+            renderFiltered();
+        }
+
+        function applySort() { renderFiltered(); }
+
+        function clearFilters() {
+            document.querySelectorAll('.cat-filter').forEach(cb => cb.checked = false);
+            document.getElementById('priceSlider').value = 20000;
+            maxPrice = 20000;
+            document.getElementById('priceDisplay').textContent = 'KSh 20,000';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            renderFiltered();
+        }
+
+        function renderFiltered() {
+            const checkedCats = [...document.querySelectorAll('.cat-filter:checked')].map(cb => cb.value);
+            let products = allProducts.filter(p => {
+                const catOk = checkedCats.length === 0 || checkedCats.includes(p.category);
+                const priceOk = p.price <= maxPrice;
+                return catOk && priceOk;
+            });
+            const sort = document.getElementById('sortSelect').value;
+            if (sort === 'price-low') products.sort((a, b) => a.price - b.price);
+            else if (sort === 'price-high') products.sort((a, b) => b.price - a.price);
+            else if (sort === 'rating') products.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            renderProducts(products);
+        }
+
+        function renderProducts(products, searchQuery = '') {
+            const c = document.getElementById('shopProducts');
+            const countEl = document.getElementById('shopCount');
+            if (products.length === 0) {
+                c.innerHTML = `<div class="shop-empty">
+                    <i class="fas fa-search"></i>
+                    <h3>${searchQuery ? `No results for "${searchQuery}"` : 'No products match your filters'}</h3>
+                    <p>Try adjusting your filters or search term.</p>
+                    <button class="btn-clear-search" onclick="clearFilters()">Clear Filters</button>
+                </div>`;
+                countEl.innerHTML = '<strong>0</strong> products';
+                return;
+            }
+            countEl.innerHTML = `<strong>${products.length}</strong> product${products.length !== 1 ? 's' : ''}`;
+            c.innerHTML = products.map(p => {
+                const price = Math.round(p.price);
+                const img = p.image || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop';
+                const brand = p.brand || 'Shoplink';
+                const category = p.category || 'Fashion';
+                const starCount = Math.min(5, Math.round(p.rating || 5));
+                let stars = '';
+                for (let i = 0; i < starCount; i++) stars += '<i class="fas fa-star"></i>';
+                return `<div class="pro" onclick="window.location.href='/product/${p.id}'" style="cursor:pointer;">
+                    <div class="pro-media">
+                        <img src="${img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&h=200&fit=crop'">
+                    </div>
+                    <div class="des">
+                        <span>${brand}</span><h5>${p.name}</h5>
+                        <small>${category}</small>
+                        <div class="star">${stars}</div>
+                        <h4>KSh ${price.toLocaleString()}</h4>
+                    </div>
+                    <a href="/product/${p.id}" onclick="event.stopPropagation()"><i class="fas fa-eye"></i></a>
+                    <div class="pro-overlay" onclick="event.stopPropagation();window.location.href='/product/${p.id}'">
+                        <i class="fas fa-eye" style="margin-right:6px;"></i> Quick View
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function wireNewsletter() {
+            const form = document.getElementById('newsletterForm');
+            if (!form) return;
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const emailEl = document.getElementById('newsletterEmail');
+                const msgEl = document.getElementById('newsletterMsg');
+                const btn = document.getElementById('newsletterBtn');
+                const email = emailEl.value.trim();
+                if (!email) return;
+                btn.disabled = true; btn.textContent = 'Signing up...';
+                try {
+                    const res = await fetch('/api/newsletter/subscribe', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email}) });
+                    const data = await res.json().catch(() => ({}));
+                    msgEl.textContent = (!res.ok || !data.ok) ? (data?.error || 'Could not subscribe.') : (data.already_subscribed ? 'Already subscribed.' : 'Subscribed! Thank you!');
+                    if (res.ok && data.ok) emailEl.value = '';
+                } catch { msgEl.textContent = 'Network error.'; }
+                finally { btn.disabled = false; btn.textContent = 'Sign Up'; }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+services:
+  - type: web
+    runtime: python
+    name: shoplink-web
+    rootDir: shoplink
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: false
+      - key: SESSION_COOKIE_SECURE
+        value: true
+      - key: STATIC_CACHE_MAX_AGE
+        value: 86400
+      - key: PAYMENT_SERVICE_HOSTPORT
+        fromService:
+          type: pserv
+          name: shoplink-payments
+          property: hostport
+
+  - type: pserv
+    runtime: node
+    name: shoplink-payments
+    rootDir: shoplink
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DARAJA_CONSUMER_KEY
+        sync: false
+      - key: DARAJA_CONSUMER_SECRET
+        sync: false
+      - key: DARAJA_BUSINESS_SHORTCODE
+        sync: false
+      - key: DARAJA_PASSKEY
+        sync: false
+      - key: DARAJA_ENVIRONMENT
+        sync: false
+      - key: DARAJA_CALLBACK_URL
+        sync: false

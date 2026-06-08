@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoplink - Product Details</title>
+    <meta name="description" content="View product details, select your size and colour, and add to cart on Shoplink.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeNav()"></div>
+
+    <section id="header">
+        <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink"
+                style="height: 45px; padding: 5px;"
+                onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink&font=playfair-display'"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="/">Home</a></li>
+                <li><a class="active" href="/shop">Shop</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li id="lg-bag"><a href="/cart"><i class="fas fa-shopping-bag"></i> <span class="cart-count" id="cartBadge">0</span></a></li>
+            </ul>
+        </div>
+        <div id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </section>
+
+    <nav class="breadcrumb" id="breadcrumbNav">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/shop">Shop</a>
+        <span>/</span>
+        <span id="breadcrumbProduct" style="color:#333;">Loading...</span>
+    </nav>
+
+    <section id="prodetails" class="section-p1">
+        <div class="single-pro-image">
+            <div class="product-image-stage">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=650&fit=crop"
+                    width="100%" id="MainImg" alt="Product" onclick="openLightbox(this.src)">
+            </div>
+            <div class="small-img-group" id="galleryThumbs">
+                <div class="small-img-col">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&h=150&fit=crop" width="100%" class="small-img" alt="View 1">
+                </div>
+                <div class="small-img-col">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=150&h=150&fit=crop" width="100%" class="small-img" alt="View 2">
+                </div>
+                <div class="small-img-col">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=150&h=150&fit=crop" width="100%" class="small-img" alt="View 3">
+                </div>
+                <div class="small-img-col">
+                    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=150&h=150&fit=crop" width="100%" class="small-img" alt="View 4">
+                </div>
+            </div>
+        </div>
+
+        <div class="single-pro-details" id="product-details-container">
+            <div class="detail-chip-row">
+                <h6 id="pBreadcrumb">CLOTHING</h6>
+                <button class="wishlist-btn" id="wishlistBtn" title="Add to Wishlist" onclick="toggleWishlist()">
+                    <i class="far fa-heart" id="wishlistIcon"></i>
+                </button>
+            </div>
+
+            <h1 id="pName" class="product-title">Loading...</h1>
+            <h2 id="pPrice">KSh 0</h2>
+
+            <div class="pro-reviews">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <span id="pReviews">- REVIEWS</span>
+            </div>
+
+            <p class="product-intro" id="pIntro">Loading description...</p>
+
+            <div class="product-meta-strip">
+                <div class="meta-card">
+                    <span class="meta-label">Material</span>
+                    <strong id="pMaterial">Premium Fabric</strong>
+                </div>
+                <div class="meta-card">
+                    <span class="meta-label">Fit</span>
+                    <strong id="pFit">Tailored Fit</strong>
+                </div>
+                <div class="meta-card">
+                    <span class="meta-label">Occasion</span>
+                    <strong id="pOccasion">Elevated Styling</strong>
+                </div>
+            </div>
+
+            <div class="pro-colors" id="colorSection">
+                <div class="selector-head">
+                    <span>Select Color</span>
+                    <strong id="selectedColorLabel">Black</strong>
+                </div>
+                <div class="color-dots" id="colorDots"></div>
+            </div>
+
+            <div class="pro-sizes">
+                <div class="selector-head">
+                    <span>Select Your Size</span>
+                    <a href="#" class="size-guide" id="sizeGuideLink">Size Guide</a>
+                </div>
+                <div class="size-boxes" id="sizeBoxes"></div>
+            </div>
+
+            <div class="purchase-row">
+                <div class="quantity-selector">
+                    <span class="selector-caption">Quantity</span>
+                    <div class="quantity-shell">
+                        <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+                        <input type="number" id="pQuantity" value="1" min="1" max="10">
+                        <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+                <button class="add-cart-btn" id="addToCartBtn">Add to Cart</button>
+            </div>
+
+            <div class="product-service-card">
+                <p class="delivery-info"><i class="fas fa-truck"></i><span id="deliveryNote">Free delivery on orders over KSh 5,000. Express shipping available.</span></p>
+                <p class="stock-info"><i class="fas fa-shield-alt"></i><span id="stockNote">In stock and ready to ship.</span></p>
+            </div>
+
+            <div id="cartMsg" class="cart-feedback success"></div>
+            <div id="cartError" class="cart-feedback error"></div>
+
+            <div class="product-highlights">
+                <h4>Why It Feels Premium</h4>
+                <ul id="pHighlights"></ul>
+            </div>
+
+            <div class="product-spec-grid" id="pSpecs"></div>
+
+            <div class="product-story" id="pDetailSections"></div>
+        </div>
+    </section>
+
+    <section id="related-products" class="fade-in-section">
+        <h2>You May Also Like</h2>
+        <p>Based on this product</p>
+        <div class="pro-container" id="relatedProducts" style="background:transparent;padding:0;">
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <a href="/"><img src="{{ url_for('static', filename='images/shoplink logo.png') }}" class="logo" alt="Shoplink" style="height:40px;"
+                    onerror="this.src='https://placehold.co/150x50/E3E6F3/1a1a1a?text=Shoplink'"></a>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> Westland, Nairobi, Kenya</p>
+            <p><strong>Phone:</strong> 0729089669</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow"><h4>Follow Us</h4><div class="icon">
+                <i class="fab fa-facebook-f"></i><i class="fab fa-twitter"></i><i class="fab fa-instagram"></i><i class="fab fa-pinterest-p"></i><i class="fab fa-youtube"></i>
+            </div></div>
+        </div>
+        <div class="col"><h4>About</h4><a href="/about">About Us</a><a href="#">Delivery Information</a><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="/contact">Contact Us</a></div>
+        <div class="col"><h4>My Account</h4><a href="#">Sign In</a><a href="/cart">View Cart</a><a href="#">My Wishlist</a><a href="#">Track My Order</a><a href="#">Help</a></div>
+        <div class="col install">
+            <h4>Install App</h4><p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="{{ url_for('static', filename='images/pay/app.svg') }}" alt="App Store" style="height:40px;margin-right:10px;">
+                <img src="{{ url_for('static', filename='images/pay/play.svg') }}" alt="Google Play" style="height:40px;">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <div class="payment-gateways">
+                <img src="{{ url_for('static', filename='images/pay/mpesa.svg') }}" alt="M-Pesa">
+                <img src="{{ url_for('static', filename='images/pay/visa.svg') }}" alt="Visa">
+                <img src="{{ url_for('static', filename='images/pay/mastercard.svg') }}" alt="Mastercard">
+            </div>
+        </div>
+        <div style="width:100%;text-align:center;padding-top:20px;border-top:1px solid #e1e2e9;margin-top:10px;font-size:13px;color:#888;">
+            &copy; <span id="footerYear"></span> Shoplink. All rights reserved.
+        </div>
+    </footer>
+
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <div id="lightboxModal" onclick="closeLightbox()">
+        <span id="lightboxClose" onclick="closeLightbox()">&times;</span>
+        <img id="lightboxImg" src="" alt="Full size" onclick="event.stopPropagation()">
+    </div>
+
+    <script>
+        const productId = "{{ product_id }}";
+        let productData = null;
+        let selectedColor = '';
+        let selectedSize = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchProductDetails();
+            updateCartCount();
+            setupAddToCart();
+            checkWishlist();
+            initScrollTop();
+            initFadeIn();
+            wireSizeGuide();
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+        });
+
+        function toggleNav() {
+            document.getElementById('navbar').classList.toggle('nav-open');
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileNavOverlay').classList.toggle('active');
+        }
+
+        function closeNav() {
+            document.getElementById('navbar').classList.remove('nav-open');
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileNavOverlay').classList.remove('active');
+        }
+
+        function initScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300));
+        }
+
+        function initFadeIn() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeLightbox();
+        });
+
+        function checkWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('shoplink_wishlist') || '[]');
+            if (wishlist.includes(productId)) {
+                document.getElementById('wishlistBtn').classList.add('wishlisted');
+                document.getElementById('wishlistIcon').className = 'fas fa-heart';
+            }
+        }
+
+        function toggleWishlist() {
+            let wishlist = JSON.parse(localStorage.getItem('shoplink_wishlist') || '[]');
+            const btn = document.getElementById('wishlistBtn');
+            const icon = document.getElementById('wishlistIcon');
+            if (wishlist.includes(productId)) {
+                wishlist = wishlist.filter(id => id !== productId);
+                btn.classList.remove('wishlisted');
+                icon.className = 'far fa-heart';
+            } else {
+                wishlist.push(productId);
+                btn.classList.add('wishlisted');
+                icon.className = 'fas fa-heart';
+            }
+            localStorage.setItem('shoplink_wishlist', JSON.stringify(wishlist));
+        }
+
+        async function fetchProductDetails() {
+            try {
+                const res = await fetch(`/api/product/${productId}`);
+                const data = await res.json();
+                if (data.error) {
+                    document.getElementById('pName').innerText = 'Product Not Found';
+                    return;
+                }
+
+                productData = data;
+                selectedColor = (data.color_options && data.color_options[0] && data.color_options[0].name) || 'Default';
+                selectedSize = (data.available_sizes && data.available_sizes[0]) || 'M';
+
+                document.getElementById('breadcrumbProduct').textContent = data.name;
+                document.getElementById('pBreadcrumb').innerText = `${data.category} / ${data.brand}`.toUpperCase();
+                document.getElementById('pName').innerText = data.name;
+                document.getElementById('pPrice').innerText = `KSh ${Math.round(data.price).toLocaleString()}`;
+                renderRatingStars(data.rating, data.review_count || 120);
+                document.getElementById('pIntro').innerText = data.description || '';
+                document.getElementById('pMaterial').innerText = data.material || 'Premium Fabric';
+                document.getElementById('pFit').innerText = data.fit || 'Tailored Fit';
+                document.getElementById('pOccasion').innerText = data.occasion || 'Elevated Styling';
+                document.getElementById('deliveryNote').innerText = data.delivery_note || 'Free delivery on orders over KSh 5,000. Express shipping available.';
+                document.getElementById('stockNote').innerText = data.stock_note || 'In stock and ready to ship.';
+                document.getElementById('selectedColorLabel').innerText = selectedColor;
+
+                populateGallery(data.gallery || [data.image]);
+                populateColors(data.color_options || []);
+                populateSizes(data.available_sizes || []);
+                populateHighlights(data.highlights || []);
+                populateSpecs(data.specs || []);
+                populateDetailSections(data.detail_sections || []);
+                loadRelatedProducts();
+            } catch (err) {
+                console.error('Failed to fetch product:', err);
+            }
+        }
+
+        function populateGallery(gallery) {
+            const mainImg = document.getElementById('MainImg');
+            const images = gallery && gallery.length ? gallery : [productData?.image];
+            const cleanImages = images.filter(Boolean);
+            if (cleanImages.length === 0) return;
+            mainImg.src = cleanImages[0];
+
+            const container = document.getElementById('galleryThumbs');
+            container.innerHTML = cleanImages.map((src, index) => `
+                <div class="small-img-col">
+                    <img src="${src}" width="100%" class="small-img ${index === 0 ? 'active' : ''}" alt="View ${index + 1}">
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.small-img').forEach(img => {
+                img.addEventListener('click', function () {
+                    document.querySelectorAll('.small-img').forEach(node => node.classList.remove('active'));
+                    this.classList.add('active');
+                    mainImg.src = this.src;
+                });
+            });
+        }
+
+        function populateColors(colors) {
+            const container = document.getElementById('colorDots');
+            container.innerHTML = colors.map((color, index) => `
+                <button type="button" class="color-dot ${index === 0 ? 'active' : ''}" data-color="${color.name}" style="--swatch:${color.hex};">
+                    <span class="color-fill"></span>
+                    <span class="color-name">${color.name}</span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.addEventListener('click', function () {
+                    document.querySelectorAll('.color-dot').forEach(node => node.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedColor = this.dataset.color;
+                    document.getElementById('selectedColorLabel').innerText = selectedColor;
+                });
+            });
+        }
+
+        function populateSizes(sizes) {
+            const container = document.getElementById('sizeBoxes');
+            container.innerHTML = sizes.map((size, index) => `
+                <button type="button" class="size-box ${index === 0 ? 'active' : ''}" data-size="${size}">
+                    <span>${size}</span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.size-box').forEach(box => {
+                box.addEventListener('click', function () {
+                    document.querySelectorAll('.size-box').forEach(node => node.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedSize = this.dataset.size;
+                });
+            });
+        }
+
+        function populateHighlights(highlights) {
+            document.getElementById('pHighlights').innerHTML = highlights.map(item => `<li>${item}</li>`).join('');
+        }
+
+        function populateSpecs(specs) {
+            const container = document.getElementById('pSpecs');
+            container.innerHTML = specs.map(item => `
+                <div class="spec-card">
+                    <span>${item.label}</span>
+                    <strong>${item.value}</strong>
+                </div>
+            `).join('');
+        }
+
+        function populateDetailSections(sections) {
+            const container = document.getElementById('pDetailSections');
+            container.innerHTML = sections.map(section => `
+                <article class="story-card">
+                    <h4>${section.title}</h4>
+                    <p>${section.body}</p>
+                </article>
+            `).join('');
+        }
+
+        function wireSizeGuide() {
+            document.getElementById('sizeGuideLink').addEventListener('click', event => {
+                event.preventDefault();
+                const guide = productData?.size_guide || 'Choose your usual size for a standard fit.';
+                alert(guide);
+            });
+        }
+
+        function renderRatingStars(rating, reviews) {
+            const fullStars = Math.max(0, Math.min(5, Math.round(rating || 0)));
+            let stars = '';
+            for (let i = 0; i < 5; i += 1) {
+                stars += i < fullStars ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            document.querySelector('.pro-reviews').innerHTML = `${stars}<span>${reviews} REVIEWS</span>`;
+        }
+
+        async function loadRelatedProducts() {
+            try {
+                const res = await fetch(`/api/recommendations/${productId}`);
+                const related = await res.json();
+                const container = document.getElementById('relatedProducts');
+                if (!related || related.length === 0) {
+                    container.parentElement.style.display = 'none';
+                    return;
+                }
+                container.innerHTML = related.slice(0, 4).map(product => {
+                    const img = product.image || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop';
+                    const stars = '<i class="fas fa-star"></i>'.repeat(Math.min(5, Math.round(product.rating || 5)));
+                    return `<div class="pro" onclick="window.location.href='/product/${product.id}'" style="cursor:pointer;">
+                        <div class="pro-media">
+                            <img src="${img}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&h=200&fit=crop'">
+                        </div>
+                        <div class="des"><span>${product.brand || 'Shoplink'}</span><h5>${product.name}</h5>
+                            <div class="star">${stars}</div>
+                            <h4>KSh ${Math.round(product.price).toLocaleString()}</h4>
+                        </div>
+                        <a href="/product/${product.id}" onclick="event.stopPropagation()"><i class="fas fa-eye"></i></a>
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById('pQuantity');
+            input.value = Math.max(1, Math.min(10, (parseInt(input.value, 10) || 1) + delta));
+        }
+
+        function setupAddToCart() {
+            document.getElementById('addToCartBtn').addEventListener('click', function () {
+                const msgEl = document.getElementById('cartMsg');
+                const errEl = document.getElementById('cartError');
+                msgEl.innerText = '';
+                errEl.innerText = '';
+
+                if (!productData) {
+                    errEl.innerText = 'This product is still loading. Please try again.';
+                    return;
+                }
+
+                const qty = parseInt(document.getElementById('pQuantity').value, 10) || 1;
+                const cartItem = {
+                    productId,
+                    name: productData.name || 'Product',
+                    price: productData.price || 0,
+                    color: selectedColor,
+                    size: selectedSize,
+                    quantity: qty,
+                    image: productData.image || ''
+                };
+
+                let cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+                const idx = cart.findIndex(item => item.productId === cartItem.productId && item.color === cartItem.color && item.size === cartItem.size);
+                if (idx > -1) {
+                    cart[idx].quantity += qty;
+                } else {
+                    cart.push(cartItem);
+                }
+                localStorage.setItem('shoplink_cart', JSON.stringify(cart));
+                const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById('cartBadge').textContent = total;
+                msgEl.innerText = `Added ${cartItem.name} in ${selectedColor}, size ${selectedSize} x${qty}.`;
+                setTimeout(() => {
+                    msgEl.innerText = '';
+                }, 3000);
+            });
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('shoplink_cart') || '[]');
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = total;
+        }
+    </script>
+</body>
+
+</html>

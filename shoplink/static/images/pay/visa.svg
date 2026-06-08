@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="56" viewBox="0 0 160 56" role="img" aria-labelledby="title">
+  <title>Visa</title>
+  <rect width="160" height="56" rx="12" fill="#f4f7fb"/>
+  <rect x="1.5" y="1.5" width="157" height="53" rx="10.5" fill="none" stroke="#d6deea"/>
+  <text x="80" y="36" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1434cb">VISA</text>
+</svg>
